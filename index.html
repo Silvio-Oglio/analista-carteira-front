@@ -1,0 +1,73 @@
+<!doctype html>
+<section class="card">
+<h2>Cadastrar Ativo</h2>
+<form id="form-ativo" autocomplete="off">
+<input type="text" id="ticker" placeholder="Ticker (ex.: TAEE11)" required />
+<input type="number" step="0.01" id="preco_base" placeholder="Preço base (R$)" required />
+<button type="submit">Adicionar</button>
+</form>
+<p id="msg-ativo" class="muted"></p>
+</section>
+
+
+<section class="card">
+<h2>Buscar Ativo por ID</h2>
+<form id="form-ativo-busca" autocomplete="off">
+<input type="number" id="ativo_id_busca" placeholder="ID do Ativo" min="1" required />
+<button type="submit">Buscar</button>
+</form>
+<div id="resultado-ativo" class="list"></div>
+</section>
+
+
+<section class="card">
+<h2>Carteira</h2>
+<div id="grid-ativos" class="grid"></div>
+</section>
+
+
+<section class="card">
+<h2>Lançar Dividendo</h2>
+<form id="form-div" autocomplete="off">
+<input type="number" id="div_ativo_id" placeholder="ID do Ativo" min="1" required />
+<input type="date" id="div_data" required />
+<input type="number" step="0.01" id="div_valor" placeholder="Valor por cota (R$)" required />
+<button type="submit">Lançar</button>
+</form>
+<p id="msg-div" class="muted"></p>
+</section>
+
+
+<section class="card">
+<h2>Dividendos</h2>
+<form id="form-div-lista" class="row" autocomplete="off">
+<input type="number" id="filtro_ativo_id" placeholder="Filtrar por Ativo ID (opcional)" min="1" />
+<button type="submit">Listar</button>
+</form>
+<div id="lista-dividendos" class="list"></div>
+</section>
+
+
+<section class="card">
+<h2>Análise (DY 12m vs Taxa de Renda Fixa)</h2>
+<div class="row">
+<label for="taxa_rf" class="muted">Taxa RF a.a. (%)</label>
+<input type="number" step="0.01" id="taxa_rf" value="10" />
+<button id="btn-analise">Recalcular</button>
+</div>
+<div id="lista-analise" class="grid"></div>
+</section>
+</main>
+
+
+<div id="toast" class="toast hidden"></div>
+
+
+<footer>
+<small>Feito com ❤ em HTML, CSS e JS | API Flask</small>
+</footer>
+
+
+<script src="app.js" defer></script>
+</body>
+</html>
